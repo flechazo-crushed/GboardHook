@@ -1,4 +1,5 @@
 <resources>
+    <string name="module_description">修改Gboard剪切板的时间数量限制</string>
     <string name="ignore_package_limit">
         忽略包名限制（改了Gboard包名的勾上，否则忽略）
     </string>
@@ -8,5 +9,6 @@
         剪切板保存时间，默认3天，单位毫秒
     </string>
     <string name="apply">应用</string>
-    <string name="restart_hint">"应用之后需要重启Gboard 首次应用需要重启手机 https://github.com/chenyue404/GboardHook"</string>
+    <string name="restart_hint">"应用之后需要重启Gboard https://github.com/chenyue404/GboardHook"</string>
+    <string name="service_not_connected">未连接到Xposed服务，请先在LSPosed中启用本模块</string>
 </resources>

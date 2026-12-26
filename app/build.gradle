@@ -1,8 +1,5 @@
-import java.text.SimpleDateFormat
-
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
 }
 
 def keystorePropertiesFile = file("./AndroidKeystore/keystore.properties")
@@ -13,21 +10,27 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    compileSdk 31
+    namespace 'com.chenyue404.gboardhook'
+    compileSdk 37
+    buildToolsVersion '37.0.0'
 
     defaultConfig {
         applicationId "com.chenyue404.gboardhook"
-        minSdk 23
-        targetSdk 31
-        versionCode 11
-        versionName "1.4.0"
+        minSdk 26
+        targetSdk 37
+        versionCode 12
+        versionName "1.5.0"
     }
+
     buildFeatures {
         buildConfig = true
     }
-    lintOptions {
+
+    lint {
         disable 'ExpiredTargetSdkVersion'
+        checkReleaseBuilds = false
     }
+
     signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
@@ -36,48 +39,26 @@ android {
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']
             } else {
-                // 如果文件不存在，可以给出默认提示或抛异常
                 println "Warning: keystore.properties not found, using debug signing."
             }
         }
     }
+
     buildTypes {
         debug {
-            signingConfig signingConfigs.release
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled false
         }
         release {
-            signingConfig signingConfigs.release
+            signingConfig keystorePropertiesFile.exists() ? signingConfigs.release : signingConfigs.debug
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            // 获取版本名和版本号
-            def versionName = variant.versionName
-            def versionCode = variant.versionCode
-
-            // 获取 buildType 和 flavor
-            def buildType = variant.buildType.name
-            def flavor = variant.flavorName ?: "" // 如果没有 flavor，则为空
-            def environment = flavor ? "${flavor}_${buildType}" : buildType
-
-            // 获取当前 UTC 时间
-            def date = new Date()
-            def sdf = new SimpleDateFormat("yyyyMMdd_HHmmss")
-            sdf.setTimeZone(TimeZone.getTimeZone("UTC"))
-            def formattedDate = sdf.format(date) + "Z"
-
-            // 应用名称
-            def appName = "GboardHook"
-
-            // 构造 APK 文件名
-            def apkName = "${appName}_${environment}_${versionName}_${versionCode}_${formattedDate}.apk"
-
-            // 设置输出文件名
-            output.outputFileName = apkName
+    packaging {
+        resources {
+            merges += "META-INF/xposed/*"
         }
     }
 
@@ -85,17 +66,11 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-    namespace 'com.chenyue404.gboardhook'
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.7.0'
-//    debugImplementation 'de.robv.android.xposed:api:82'
-    compileOnly 'de.robv.android.xposed:api:82'
-//    implementation 'de.robv.android.xposed:api:82'
-    compileOnly 'de.robv.android.xposed:api:82:sources'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    implementation 'io.github.libxposed:service:102.0.0'
     implementation 'org.luckypray:dexkit:2.2.0'
 }

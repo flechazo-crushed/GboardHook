@@ -1,4 +1,5 @@
 <resources>
+    <string name="module_description">Gboardクリップボードの保存期間と件数制限を変更します</string>
     <string name="ignore_package_limit">
         パッケージ名制限を無視（Gboardのパッケージ名を変更している場合はON）
     </string>
@@ -11,6 +12,7 @@
     </string>
     <string name="apply">適用</string>
     <string name="restart_hint">
-        適用後はGboardを再起動してください\n初回適用時は端末の再起動が必要です\nhttps://github.com/chenyue404/GboardHook
+        適用後はGboardを再起動してください\nhttps://github.com/chenyue404/GboardHook
     </string>
+    <string name="service_not_connected">Xposedサービス未接続です。LSPosedでモジュールを有効にしてください</string>
 </resources>
